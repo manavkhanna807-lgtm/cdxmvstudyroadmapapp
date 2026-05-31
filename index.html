@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cdxmv Study RM</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/help.css">
+</head>
+<body>
+  <!-- Opening animation -->
+  <div id="introScreen" class="intro-screen">
+    <div class="intro-bg">
+      <div class="intro-glow"></div>
+      <div id="introParticles"></div>
+    </div>
+    <div class="intro-content">
+      <div class="intro-logo-wrap">
+        <img src="assets/logo.png" alt="Cdxmv Study RM" class="intro-logo">
+      </div>
+      <h1 class="intro-title" id="introTitle"></h1>
+      <p class="intro-tagline">Plan · Focus · Achieve</p>
+      <div class="intro-form" id="introForm">
+        <p class="intro-greeting" id="introGreeting">What's your name?</p>
+        <input type="text" id="introNameInput" class="intro-name-input" placeholder="Enter your name" maxlength="40" autocomplete="name">
+        <br>
+        <button type="button" class="intro-start-btn" id="introStartBtn">Start Studying</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app app-hidden" id="mainApp">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Cdxmv Study RM" class="brand-logo">
+        <div>
+          <h1>Cdxmv Study RM</h1>
+          <p>Your daily prep portal</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="dashboard">
+          <span class="nav-icon">◉</span> Dashboard
+        </button>
+        <button class="nav-btn" data-section="schedule">
+          <span class="nav-icon">▤</span> Day Schedule
+        </button>
+        <button class="nav-btn" data-section="timer">
+          <span class="nav-icon">◷</span> Study Timer
+        </button>
+        <button class="nav-btn" data-section="alarm">
+          <span class="nav-icon">⏰</span> Alarm
+        </button>
+        <button class="nav-btn" data-section="plans">
+          <span class="nav-icon">☑</span> Daily Plans
+        </button>
+        <button class="nav-btn" data-section="notes">
+          <span class="nav-icon">✎</span> Notes
+        </button>
+        <button class="nav-btn" data-section="queries">
+          <span class="nav-icon">?</span> Queries
+        </button>
+        <button class="nav-btn" data-section="syllabus">
+          <span class="nav-icon">▣</span> Syllabus
+        </button>
+        <button class="nav-btn" data-section="help">
+          <span class="nav-icon">ℹ</span> Help & Bio
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div id="sidebarUserName" class="sidebar-user"></div>
+        <div class="today-label">Today</div>
+        <div class="today-date" id="todayDate"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Dashboard -->
+      <section class="section active" id="dashboard">
+        <header class="section-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="subtitle">Overview of your study day</p>
+            <p class="dashboard-greeting" id="dashGreeting"></p>
+          </div>
+        </header>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Study Time Today</span>
+            <span class="stat-value" id="dashStudyTime">0h 0m</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Break Time Today</span>
+            <span class="stat-value" id="dashBreakTime">0h 0m</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Plans Completed</span>
+            <span class="stat-value" id="dashPlansDone">0 / 0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Open Queries</span>
+            <span class="stat-value" id="dashOpenQueries">0</span>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3>Active Timer</h3>
+            <div class="mini-timer" id="dashTimer">
+              <span class="mini-timer-display">--:--</span>
+              <span class="mini-timer-mode">No active session</span>
+            </div>
+            <button class="btn btn-primary" data-goto="timer">Open Timer</button>
+          </div>
+          <div class="card">
+            <h3>Today's Schedule</h3>
+            <ul class="mini-list" id="dashSchedule"></ul>
+            <button class="btn btn-ghost" data-goto="schedule">View Full Schedule</button>
+          </div>
+          <div class="card">
+            <h3>Recent Notes</h3>
+            <ul class="mini-list" id="dashNotes"></ul>
+            <button class="btn btn-ghost" data-goto="notes">All Notes</button>
+          </div>
+          <div class="card">
+            <h3>Pending Queries</h3>
+            <ul class="mini-list" id="dashQueries"></ul>
+            <button class="btn btn-ghost" data-goto="queries">All Queries</button>
+          </div>
+          <div class="card">
+            <h3>Help & Guide</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Learn how to use all features.</p>
+            <button class="btn btn-ghost" data-goto="help">View Help</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Day Schedule -->
+      <section class="section" id="schedule">
+        <header class="section-header">
+          <div>
+            <h2>Full Day Schedule</h2>
+            <p class="subtitle">Plan study blocks and breaks across your day</p>
+          </div>
+          <button class="btn btn-primary" id="addBlockBtn">+ Add Block</button>
+        </header>
+        <div class="schedule-timeline" id="scheduleTimeline"></div>
+        <div class="schedule-summary">
+          <div class="summary-item study">
+            <span>Total Study</span>
+            <strong id="totalStudyHours">0h 0m</strong>
+          </div>
+          <div class="summary-item break">
+            <span>Total Breaks</span>
+            <strong id="totalBreakHours">0h 0m</strong>
+          </div>
+          <div class="summary-item">
+            <span>Blocks</span>
+            <strong id="totalBlocks">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Timer -->
+      <section class="section" id="timer">
+        <header class="section-header">
+          <div>
+            <h2>Study Timer</h2>
+            <p class="subtitle">Focus sessions with automatic break reminders</p>
+          </div>
+        </header>
+        <div class="timer-layout">
+          <div class="timer-main card">
+            <div class="timer-mode-tabs">
+              <button class="mode-tab active" data-mode="study">Study</button>
+              <button class="mode-tab" data-mode="break">Break</button>
+              <button class="mode-tab" data-mode="custom">Custom</button>
+            </div>
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 200 200">
+                <circle class="ring-bg" cx="100" cy="100" r="90"/>
+                <circle class="ring-progress" id="timerRing" cx="100" cy="100" r="90"/>
+              </svg>
+              <div class="timer-display">
+                <span id="timerDisplay">25:00</span>
+                <span class="timer-label" id="timerLabel">Study Session</span>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn-lg btn-primary" id="timerStart">Start</button>
+              <button class="btn btn-lg btn-ghost" id="timerPause" disabled>Pause</button>
+              <button class="btn btn-lg btn-ghost" id="timerReset">Reset</button>
+            </div>
+            <div class="timer-presets" id="timerPresets">
+              <button class="preset-btn active" data-minutes="25">25 min</button>
+              <button class="preset-btn" data-minutes="45">45 min</button>
+              <button class="preset-btn" data-minutes="50">50 min</button>
+              <button class="preset-btn" data-minutes="5">5 min break</button>
+              <button class="preset-btn" data-minutes="10">10 min break</button>
+              <button class="preset-btn" data-minutes="15">15 min break</button>
+            </div>
+            <div class="custom-duration" id="customDuration" hidden>
+              <label>Custom minutes
+                <input type="number" id="customMinutes" min="1" max="180" value="30">
+              </label>
+              <button class="btn btn-ghost" id="applyCustom">Apply</button>
+            </div>
+            <div class="alarm-settings-inline">
+              <label class="alarm-check-label">
+                <input type="checkbox" id="alarmEnabledToggle" checked>
+                Sound alarm when timer ends
+              </label>
+              <label class="alarm-sound-label">
+                Alarm sound
+                <select id="alarmSoundSelect" class="select-input">
+                  <option value="classic">Classic</option>
+                  <option value="bell">Bell</option>
+                  <option value="chime">Chime</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-ghost" id="testAlarmBtn">Test Alarm</button>
+            </div>
+          </div>
+          <div class="timer-sidebar">
+            <div class="card">
+              <h3>Session Log</h3>
+              <ul class="session-log" id="sessionLog"></ul>
+            </div>
+            <div class="card">
+              <h3>Quick Start from Schedule</h3>
+              <ul class="schedule-quick" id="scheduleQuick"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alarm -->
+      <section class="section" id="alarm">
+        <header class="section-header">
+          <div>
+            <h2>Study Alarms</h2>
+            <p class="subtitle">Set daily reminders for study sessions and breaks</p>
+          </div>
+          <button class="btn btn-primary" id="addAlarmBtn">+ Add Alarm</button>
+        </header>
+        <div class="card alarm-info-card">
+          <p>Alarms ring at the set time every day. They also play automatically when your study or break timer finishes.</p>
+        </div>
+        <ul class="alarm-list" id="alarmList"></ul>
+      </section>
+
+      <!-- Daily Plans -->
+      <section class="section" id="plans">
+        <header class="section-header">
+          <div>
+            <h2>Daily Plans</h2>
+            <p class="subtitle">Set goals and track progress for each day</p>
+          </div>
+          <div class="header-actions">
+            <input type="date" id="planDate" class="date-input">
+            <button class="btn btn-primary" id="addPlanBtn">+ Add Task</button>
+          </div>
+        </header>
+        <div class="plan-progress card">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="planProgressBar"></div>
+          </div>
+          <span class="progress-text" id="planProgressText">0% complete</span>
+        </div>
+        <ul class="plan-list" id="planList"></ul>
+      </section>
+
+      <!-- Notes -->
+      <section class="section" id="notes">
+        <header class="section-header">
+          <div>
+            <h2>Notes</h2>
+            <p class="subtitle">Capture ideas, formulas, and key points</p>
+          </div>
+          <button class="btn btn-primary" id="addNoteBtn">+ New Note</button>
+        </header>
+        <div class="notes-toolbar">
+          <input type="search" id="noteSearch" placeholder="Search notes..." class="search-input">
+          <select id="noteFilter" class="select-input">
+            <option value="all">All subjects</option>
+          </select>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- Queries -->
+      <section class="section" id="queries">
+        <header class="section-header">
+          <div>
+            <h2>Queries & Doubts</h2>
+            <p class="subtitle">Track questions and mark them solved when done</p>
+          </div>
+          <button class="btn btn-primary" id="addQueryBtn">+ Add Query</button>
+        </header>
+        <div class="query-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="open">Open</button>
+          <button class="filter-btn" data-filter="solved">Solved</button>
+        </div>
+        <ul class="query-list" id="queryList"></ul>
+      </section>
+
+      <!-- Syllabus -->
+      <section class="section" id="syllabus">
+        <header class="section-header">
+          <div>
+            <h2>Syllabus Portal</h2>
+            <p class="subtitle">Upload and organize your course syllabi</p>
+          </div>
+        </header>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="syllabusUpload" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" multiple hidden>
+          <div class="upload-content">
+            <span class="upload-icon">↑</span>
+            <p>Drop syllabus files here or click to upload</p>
+            <span class="upload-hint">PDF, Word, images, or text files</span>
+          </div>
+        </div>
+        <div class="syllabus-grid" id="syllabusGrid"></div>
+      </section>
+
+      <!-- Help & Bio -->
+      <section class="section" id="help">
+        <header class="section-header">
+          <div>
+            <h2>Help & Bio</h2>
+            <p class="subtitle">All features, how to use, and frequently asked questions</p>
+          </div>
+        </header>
+        <div id="helpBio"></div>
+        <div class="help-quick-actions">
+          <button class="btn btn-ghost help-quick-link" data-goto="timer">Open Timer</button>
+          <button class="btn btn-ghost help-quick-link" data-goto="schedule">Day Schedule</button>
+          <button class="btn btn-ghost help-quick-link" data-goto="plans">Daily Plans</button>
+          <button class="btn btn-ghost help-quick-link" data-goto="notes">Notes</button>
+          <button class="btn btn-ghost help-quick-link" data-goto="queries">Queries</button>
+        </div>
+        <h3 class="help-section-title">All Features</h3>
+        <div class="help-features-grid" id="helpFeatures"></div>
+        <h3 class="help-section-title">FAQ</h3>
+        <div class="faq-list" id="helpFaq"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <dialog class="modal" id="alarmModal">
+    <form id="alarmForm" class="modal-content">
+      <h3 id="alarmModalTitle">Add Alarm</h3>
+      <label>Time<input type="time" id="alarmTime" required></label>
+      <label>Label<input type="text" id="alarmLabel" placeholder="e.g. Start morning study"></label>
+      <label class="alarm-repeat-label">
+        <input type="checkbox" id="alarmRepeat" checked>
+        Repeat daily
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Alarm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="blockModal">
+    <form id="blockForm" class="modal-content">
+      <h3 id="blockModalTitle">Add Schedule Block</h3>
+      <label>Title<input type="text" id="blockTitle" required placeholder="e.g. Mathematics"></label>
+      <label>Type
+        <select id="blockType">
+          <option value="study">Study</option>
+          <option value="break">Break</option>
+        </select>
+      </label>
+      <div class="form-row">
+        <label>Start<input type="time" id="blockStart" required></label>
+        <label>End<input type="time" id="blockEnd" required></label>
+      </div>
+      <label>Subject / Topic<input type="text" id="blockSubject" placeholder="Optional"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="planModal">
+    <form id="planForm" class="modal-content">
+      <h3>Add Daily Task</h3>
+      <label>Task<input type="text" id="planTask" required placeholder="What will you study?"></label>
+      <label>Subject<input type="text" id="planSubject" placeholder="e.g. Physics"></label>
+      <label>Priority
+        <select id="planPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Estimated time (minutes)<input type="number" id="planMinutes" min="5" value="30"></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="noteModal">
+    <form id="noteForm" class="modal-content modal-wide">
+      <h3 id="noteModalTitle">New Note</h3>
+      <label>Title<input type="text" id="noteTitle" required placeholder="Note title"></label>
+      <label>Subject<input type="text" id="noteSubject" placeholder="Subject"></label>
+      <label>Content<textarea id="noteContent" rows="10" placeholder="Write your notes here..."></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="queryModal">
+    <form id="queryForm" class="modal-content">
+      <h3 id="queryModalTitle">Add Query</h3>
+      <label>Question<input type="text" id="queryQuestion" required placeholder="What do you need to solve?"></label>
+      <label>Subject<input type="text" id="querySubject" placeholder="Related subject"></label>
+      <label>Details<textarea id="queryDetails" rows="4" placeholder="Additional context..."></textarea></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="syllabusViewModal">
+    <div class="modal-content modal-wide">
+      <div class="modal-header-row">
+        <h3 id="syllabusViewTitle">Syllabus</h3>
+        <button type="button" class="btn btn-ghost" data-close>Close</button>
+      </div>
+      <div class="syllabus-view" id="syllabusViewContent"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

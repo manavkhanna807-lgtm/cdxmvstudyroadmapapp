@@ -1,0 +1,143 @@
+/* Help & Bio */
+.bio-hero {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.bio-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.bio-hero h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.bio-tagline {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.bio-hero p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.help-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+}
+
+.help-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.help-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.help-feature-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.help-feature-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.help-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.help-how {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.help-how strong {
+  display: block;
+  color: var(--study);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.help-how p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.help-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faq-item {
+  cursor: pointer;
+}
+
+.faq-item summary {
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.25rem 0;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::before {
+  content: '+ ';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.faq-item[open] summary::before { content: '− '; }
+
+.faq-item p {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .bio-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
